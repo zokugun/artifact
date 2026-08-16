@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.13.0 | 2026-08-16
+- support all `*.config.{js,ts,cjs,cts,mjs,mts}`
+
 ## v0.12.1 | 2026-07-03
 - detect branches when adding artifact with variants
 
