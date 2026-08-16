@@ -1,0 +1,91 @@
+action:
+  command: update
+
+
+
+/target/.artifactrc: |
+  artifacts:
+    - name: artifact-awesome-config
+      version: 0.1.0
+/target/eslint.config.mjs: |
+  import { configure, gitignore, ignores } from '@zokugun/eslint-config';
+  import { json, jsonc, yaml } from '@zokugun/eslint-config-data';
+  import { javascript, regexp } from '@zokugun/eslint-config-js';
+  import { markdown } from '@zokugun/eslint-config-md';
+  import { nodejs } from '@zokugun/eslint-config-nodejs';
+
+  export default configure([
+  	ignores(),
+  	gitignore(),
+  	nodejs(),
+  	javascript(),
+  	regexp(),
+  	json(),
+  	jsonc(),
+  	yaml(),
+  	markdown(),
+  ]);
+/target/package.json: |
+  {
+    "name": "my-awesome-project",
+    "version": "1.0.0"
+  }
+
+
+
+/registry/artifact-awesome-config/package.json: |
+  {
+    "name": "artifact-awesome-config",
+    "version": "1.0.0"
+  }
+/registry/artifact-awesome-config/configs/eslint.config.mjs: |
+  import { importX, perfectionist, stylistic } from '@zokugun/eslint-config-style';
+  import { typescript } from '@zokugun/eslint-config-ts';
+
+  export default configure([
+  	nodejs(),
+  	stylistic(),
+  	javascript(),
+  	typescript(),
+  	importX(),
+  	perfectionist(),
+  	regexp(),
+  ]);
+
+
+
+
+/merged/.artifactrc: |
+  $schema: https://raw.githubusercontent.com/zokugun/artifact/v0.12.0/schemas/v4/install.json
+  artifacts:
+    artifact-awesome-config:
+      version: 1.0.0
+/merged/eslint.config.mjs: |
+  import { configure, gitignore, ignores } from '@zokugun/eslint-config';
+  import { json, jsonc, yaml } from '@zokugun/eslint-config-data';
+  import { javascript, regexp } from '@zokugun/eslint-config-js';
+  import { markdown } from '@zokugun/eslint-config-md';
+  import { nodejs } from '@zokugun/eslint-config-nodejs';
+  import { importX, perfectionist, stylistic } from '@zokugun/eslint-config-style';
+  import { typescript } from '@zokugun/eslint-config-ts';
+
+  export default configure([
+  	ignores(),
+  	gitignore(),
+  	nodejs(),
+  	stylistic(),
+  	javascript(),
+  	typescript(),
+  	importX(),
+  	perfectionist(),
+  	regexp(),
+  	json(),
+  	jsonc(),
+  	yaml(),
+  	markdown(),
+  ]);
+/merged/package.json: |
+  {
+    "name": "my-awesome-project",
+    "version": "1.0.0"
+  }
