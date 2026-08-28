@@ -19,7 +19,7 @@ export default defineConfig({
 			deps: {
 				inline: [
 					'@zokugun/fs-extra-plus',
-				]
+				],
 			},
 		},
 	},

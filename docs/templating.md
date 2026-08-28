@@ -5,12 +5,12 @@ Templating
 
 Both filenames and file contents are templated, so you can name executables dynamically (`bin/#[[package.json.name]]`).
 
-When templating runs
+When Templating Runs
 --------------------
 
 The `replace-templates` step processes every text file's contents and name, plus every binary file's target path. It uses the project's root as the lookup directory when loading data for placeholders.
 
-Placeholder syntax
+Placeholder Syntax
 ------------------
 
 Use `#[[path/to/file.ext.property.path]]` inside any file name or file contents. During processing the engine will:
@@ -21,7 +21,7 @@ Use `#[[path/to/file.ext.property.path]]` inside any file name or file contents.
 
 Example (in an artifact's `configs/README.md`):
 
-```
+```text
 Project: #[[package.json.name]]
 Version: #[[package.json.version]]
 Default entry: #[[package.json.main]]
@@ -29,7 +29,7 @@ Default entry: #[[package.json.main]]
 
 If any path fails to resolve (missing file, invalid JSON/YAML, or missing property) the run throws a `TemplateError` that shows the offending placeholder. This keeps templates deterministic and surfaces typos immediately.
 
-Date helper
+Date Helper
 -----------
 
 You can request the current UTC timestamp using the special `date` placeholder:
@@ -37,14 +37,14 @@ You can request the current UTC timestamp using the special `date` placeholder:
 - `#[[date.utc]]` → `YYYY-MM-DD HH:mm:ss` in UTC.
 - `#[[date.YYYY]]` (or any valid [dayjs](https://day.js.org/docs/en/display/format) format) → formatted string using UTC time.
 
-Best practices
+Best Practices
 --------------
 
 - Keep placeholder file paths relative (e.g., `package.json`), not absolute.
 - Prefer referencing files that already exist in the target project so repeated runs stay consistent.
 - Group template-driven values near the top of your files so errors are easier to debug.
 
-Related docs
+Related Docs
 ------------
 
 - [Authoring artifacts](authoring-artifacts.md) for overall package layout.

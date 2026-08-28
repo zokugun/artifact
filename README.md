@@ -9,8 +9,8 @@
 
 `artifact` is a CLI for boilerplating your project by composing reusable config packages, merging overlapping files, and keeping every artifact in sync with a single update command.
 
-Why artifact
-------------
+Why `artifact`
+--------------
 
 - Compose curated configuration packages ("artifacts") published on npm and mix several of them into a single repo.
 - Merge overlapping files intelligently using the built-in routes/steps pipeline.
@@ -34,16 +34,16 @@ Choose the install mode that fits your workflow:
 
 - **Global CLI** (recommended when you apply artifacts across many repos):
 
-	```bash
-	npm install -g @zokugun/artifact
-	```
+   ```bash
+   npm install -g @zokugun/artifact
+   ```
 
 - **Project-local CLI** (handy for repo-specific automation):
 
-	```bash
-	npm install -D @zokugun/artifact
-	npx artifact --help
-	```
+   ```bash
+   npm install -D @zokugun/artifact
+   npx artifact --help
+   ```
 
 Quick Start
 -----------
@@ -51,15 +51,15 @@ Quick Start
 1. **Install the CLI** (globally or locally as shown in [Installation](#installation)).
 2. **Add the artifacts you want to compose**:
 
-	```bash
-	artifact add @daiyam/lang-js @daiyam/lang-ts @daiyam/npm @daiyam/npm-ts
-	```
+   ```bash
+   artifact add @daiyam/lang-js @daiyam/lang-ts @daiyam/npm @daiyam/npm-ts
+   ```
 
-	The command above installs the following packages:
-	- [@daiyam/artifact-lang-js](https://github.com/daiyam/artifact-configs/tree/master/packages/lang-js)
-	- [@daiyam/artifact-lang-ts](https://github.com/daiyam/artifact-configs/tree/master/packages/lang-ts)
-	- [@daiyam/artifact-npm](https://github.com/daiyam/artifact-configs/tree/master/packages/npm)
-	- [@daiyam/artifact-npm-ts](https://github.com/daiyam/artifact-configs/tree/master/packages/npm-ts)
+   The command above installs the following packages:
+   - [@daiyam/artifact-lang-js](https://github.com/daiyam/artifact-configs/tree/master/packages/lang-js)
+   - [@daiyam/artifact-lang-ts](https://github.com/daiyam/artifact-configs/tree/master/packages/lang-ts)
+   - [@daiyam/artifact-npm](https://github.com/daiyam/artifact-configs/tree/master/packages/npm)
+   - [@daiyam/artifact-npm-ts](https://github.com/daiyam/artifact-configs/tree/master/packages/npm-ts)
 
 3. **Inspect the git diff** created by the install. Keep overrides you like, discard unwanted changes, then rerun `artifact update` whenever upstream packages change.
 
@@ -70,7 +70,7 @@ Command Reference
 
 ### Usage
 
-```
+```text
 Usage: artifact [options] [command]
 
 Boilerplate your project & keep your configurations up to date
@@ -115,7 +115,7 @@ Applies or refreshes the files provided by each installed artifact. Re-run it wh
 - Advanced: pass `-v, --verbose` for an execution trace of routes, variants, and branches.
 - Artifact authors can control how updates behave via `.artifactrc` files shipped inside their artifacts.
 
-#### Best practices
+#### Best Practices
 
 Inspect the git diff after running to keep intentional overrides and drop unwanted changes.
 
@@ -131,7 +131,7 @@ The configuration/boilerplate files must be put inside the folder `configs`.
 
 For example, the package [@daiyam/artifact-npm-cli-ts](https://github.com/daiyam/artifact-configs/tree/master/packages/npm-cli-ts):
 
-```
+```text
 npm-cli-ts/
   ├── configs/
   │  ├── bin/
@@ -147,20 +147,21 @@ npm-cli-ts/
   └── README.md
 ```
 
-Looking to build your own artifact? See [Authoring artifacts](docs/authoring-artifacts.md) for a step-by-step authoring guide.
+Looking to build your own artifact? See [Authoring artifacts][authoring-artifacts] for a step-by-step authoring guide.
 
 Templating
 ----------
 
 During installs and updates, `artifact` runs every text file (and file name) through a template engine.
 Anywhere you place `#[[path/to/file.ext.property]]`, the engine:
+
 - loads that JSON/YAML file from the target project,
 - reads the property,
 - and substitutes the value—perfect for wiring the target's `package.json.name`, license, or runtime settings into generated files.
 
 You can also emit timestamps with helpers like `#[[date.utc]]`.
 
-Read [docs/templating.md](docs/templating.md) for full syntax.
+Read <docs/templating.md> for full syntax.
 
 Variants
 --------
@@ -168,7 +169,7 @@ Variants
 Variants let an artifact expose multiple named flavors of its configuration (for example `14`, `20`, `stable`, `next`).
 Consumers can request a variant in their install config, while package authors declare defaults and remap keys via `.artifactrc`.
 
-See [docs/variants.md](docs/variants.md) for a full walkthrough, including examples of how to structure the `variants` folder.
+See <docs/variants.md> for a full walkthrough, including examples of how to structure the `variants` folder.
 
 Branches
 --------
@@ -176,12 +177,12 @@ Branches
 Branches are lightweight conditional overlays that live under `branches/[artifactName]` (or `[artifactName:variant]`).
 They activate only when the matching artifact (and optional variant) is present, letting you ship targeted tweaks like per-language `.nvmrc` files without duplicating whole packages.
 
-Learn more in [docs/branches.md](docs/branches.md), including matching rules and best practices for layering branches after variants.
+Learn more in <docs/branches.md>, including matching rules and best practices for layering branches after variants.
 
 More Documentation
 ------------------
 
-- [Authoring artifacts](docs/authoring-artifacts.md)
+- [Authoring artifacts][authoring-artifacts]
 - [Templating guide](docs/templating.md)
 - [Variants guide](docs/variants.md)
 - [Branches guide](docs/branches.md)
@@ -192,18 +193,18 @@ Donations
 Support this project by becoming a financial contributor.
 
 <table>
-	<tr>
-		<td><img src="https://raw.githubusercontent.com/daiyam/assets/master/icons/256/funding_kofi.png" alt="Ko-fi" width="80px" height="80px"></td>
-		<td><a href="https://ko-fi.com/daiyam" target="_blank">ko-fi.com/daiyam</a></td>
-	</tr>
-	<tr>
-		<td><img src="https://raw.githubusercontent.com/daiyam/assets/master/icons/256/funding_liberapay.png" alt="Liberapay" width="80px" height="80px"></td>
-		<td><a href="https://liberapay.com/daiyam/donate" target="_blank">liberapay.com/daiyam/donate</a></td>
-	</tr>
-	<tr>
-		<td><img src="https://raw.githubusercontent.com/daiyam/assets/master/icons/256/funding_paypal.png" alt="PayPal" width="80px" height="80px"></td>
-		<td><a href="https://paypal.me/daiyam99" target="_blank">paypal.me/daiyam99</a></td>
-	</tr>
+    <tr>
+        <td><img src="https://raw.githubusercontent.com/daiyam/assets/master/icons/256/funding_kofi.png" alt="Ko-fi" width="80px" height="80px"></td>
+        <td><a href="https://ko-fi.com/daiyam" target="_blank">ko-fi.com/daiyam</a></td>
+    </tr>
+    <tr>
+        <td><img src="https://raw.githubusercontent.com/daiyam/assets/master/icons/256/funding_liberapay.png" alt="Liberapay" width="80px" height="80px"></td>
+        <td><a href="https://liberapay.com/daiyam/donate" target="_blank">liberapay.com/daiyam/donate</a></td>
+    </tr>
+    <tr>
+        <td><img src="https://raw.githubusercontent.com/daiyam/assets/master/icons/256/funding_paypal.png" alt="PayPal" width="80px" height="80px"></td>
+        <td><a href="https://paypal.me/daiyam99" target="_blank">paypal.me/daiyam99</a></td>
+    </tr>
 </table>
 
 License
@@ -212,3 +213,5 @@ License
 Copyright &copy; 2021-present Baptiste Augrain
 
 Licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+[authoring-artifacts]: docs/authoring-artifacts.md

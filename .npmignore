@@ -5,5 +5,4 @@
 !LICENSE
 !README.md
 !bin
-!lib/**/*.js
-!lib/**/*.d.ts
+!dist/**/*.mjs

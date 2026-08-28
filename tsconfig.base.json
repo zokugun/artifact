@@ -4,7 +4,7 @@
 		"target": "ES2022",								/* Specify ECMAScript target version. */
 		"lib": [										/* Specify library files to be included in the compilation. */
 			"ES2021",
-			"ES2022"
+			"ES2022",
 		],
 
 		/* Modules */
@@ -60,8 +60,6 @@
 		/* Experimental Options */
 		// "experimentalDecorators": false,				/* Enables experimental support for ES7 decorators. */
 		// "emitDecoratorMetadata": false,				/* Emit design-type metadata for decorated declarations in source files. */
-
-
 
 		/* Advanced Options */
 		"skipLibCheck": true,							/* Skip type checking all .d.ts files. */
