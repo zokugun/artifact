@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.1 | 2026-08-28
+- update `configdotts-merge` with support of groups
+- use `tsc-leda` to package for distribution
+
 ## v0.13.0 | 2026-08-16
 - support all `*.config.{js,ts,cjs,cts,mjs,mts}`
 
